@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Veículos Raphael Witalo — Catálogo</title>
+  <meta name="description" content="Catálogo interativo de veículos — agende test drive e fale no WhatsApp para simulação de financiamento." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root { --brand:#ff7a00; }
+    html { scroll-behavior:smooth; }
+    body { font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,"Noto Sans",sans-serif; }
+  </style>
+
+  <!-- ============ INSTRUÇÕES RÁPIDAS ============
+    1) PIXEL META: substitua YOUR_PIXEL_ID pelo seu ID real (ex: 123456789012345)
+       - Depois, publique este arquivo no seu domínio/servidor ou hospede no Netlify, Vercel, GitHub Pages etc.
+    2) WHATSAPP: troque WHATSAPP_INTERNACIONAL pelo seu número completo no padrão internacional, sem +, sem espaços.
+       - Brasil: 55 + DDD + número (ex: 5595999999999)
+    3) CARROS: duplique os <article class="car-card"> para adicionar novos modelos.
+       - Apenas MODELOS (sem preço), conforme seu pedido.
+    4) EVENTOS: já rastreamos PageView (padrão), Contact (cliques no WhatsApp) e Lead (envio do formulário).
+       - ViewContent é disparado ao abrir detalhes do carro.
+  =============================================== -->
+
+  <!-- ================= META PIXEL (cole seu ID) ================= -->
+  <script>
+    // Substitua pelo seu ID do Pixel
+    const META_PIXEL_ID = 'YOUR_PIXEL_ID';
+  </script>
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+
+  // Inicializa somente se você preencheu o ID
+  if (META_PIXEL_ID && META_PIXEL_ID !== 'YOUR_PIXEL_ID') {
+    fbq('init', META_PIXEL_ID);
+    fbq('track', 'PageView');
+  }
+  </script>
+  <noscript><img height="1" width="1" style="display:none" alt=""
+    src="https://www.facebook.com/tr?id=YOUR_PIXEL_ID&ev=PageView&noscript=1"/></noscript>
+  <!-- ============================================================= -->
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Veículos Raphael Witalo — Catálogo" />
+  <meta property="og:description" content="Veja os modelos disponíveis e chame no WhatsApp para simulação." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1549923746-c502d488b3ea?w=1200&q=80&auto=format&fit=crop" />
+
+  <!-- Schema.org -->
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"AutomobileDealer",
+    "name":"Veículos Raphael Witalo",
+    "url":"https://seu-dominio.com",
+    "areaServed":"Brasil",
+    "sameAs":["https://instagram.com/veiculosraphaelwitalo"],
+    "makesOffer":{"@type":"OfferCatalog","name":"Modelos disponíveis"}
+  }
+  </script>
+</head>
+<body class="bg-neutral-950 text-neutral-50">
+  <!-- Header / Nav -->
+  <header class="sticky top-0 z-50 border-b border-neutral-800 bg-neutral-950/80 backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 py-3 flex items-center justify-between">
+      <a href="#top" class="group inline-flex items-center gap-3">
+        <div class="h-10 w-10 rounded-2xl bg-[var(--brand)]/90 flex items-center justify-center shadow-lg shadow-[var(--brand)]/30">
+          <span class="font-black text-neutral-900">RW</span>
+        </div>
+        <div>
+          <p class="text-sm text-neutral-300 leading-tight">Catálogo</p>
+          <h1 class="text-lg font-semibold">Veículos Raphael Witalo</h1>
+        </div>
+      </a>
+      <nav class="hidden md:flex items-center gap-6 text-sm">
+        <a href="#catalogo" class="hover:text-[var(--brand)]">Modelos</a>
+        <a href="#simulacao" class="hover:text-[var(--brand)]">Simulação</a>
+        <a href="#sobre" class="hover:text-[var(--brand)]">Sobre</a>
+        <a href="#contato" class="hover:text-[var(--brand)]">Contato</a>
+      </nav>
+      <a id="whatsTop" href="#" class="rounded-2xl bg-[var(--brand)] px-4 py-2 text-neutral-900 font-semibold shadow hover:opacity-90 transition">WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <img src="https://images.unsplash.com/photo-1507133750040-4a8f57021524?q=80&w=1600&auto=format&fit=crop" alt="Showroom" class="w-full h-[56vh] object-cover opacity-50">
+    <div class="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent"></div>
+    <div class="absolute inset-0 flex items-end">
+      <div class="mx-auto max-w-7xl px-4 pb-10">
+        <h2 class="text-3xl md:text-5xl font-bold leading-tight">Encontre o modelo ideal para você</h2>
+        <p class="mt-3 max-w-2xl text-neutral-300">Agende test drive, faça simulação de financiamento e fale direto com a loja.</p>
+        <div class="mt-6 flex flex-wrap gap-3">
+          <a href="#catalogo" class="rounded-2xl bg-neutral-800/80 px-5 py-3">Ver modelos</a>
+          <a id="whatsHero" href="#" class="rounded-2xl bg-[var(--brand)] px-5 py-3 text-neutral-900 font-semibold">Chamar no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section id="catalogo" class="mx-auto max-w-7xl px-4 py-12">
+    <div class="flex items-end justify-between">
+      <h3 class="text-2xl md:text-3xl font-semibold">Modelos em destaque</h3>
+      <div class="text-sm text-neutral-400">*Exibimos apenas os modelos (sem valores)</div>
+    </div>
+
+    <div class="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- ======== CARD 1 ======== -->
+      <article class="car-card group rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+        <button data-modelo="HB20 Vision 1.0" data-ano="2024" data-km="0 km" class="car-open focus:outline-none text-left w-full">
+          <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1619767886558-efdc2593685e?q=80&w=1200&auto=format&fit=crop" alt="HB20" />
+          <div class="p-4">
+            <h4 class="text-lg font-semibold">Hyundai HB20 Vision 1.0</h4>
+            <p class="text-sm text-neutral-400">Ano 2024 • 0 km</p>
+            <p class="mt-2 text-neutral-300">Completo, multimídia, controle de estabilidade.</p>
+            <div class="mt-4 flex gap-2">
+              <a class="btn-whats inline-flex items-center rounded-xl bg-[var(--brand)] px-3 py-2 text-neutral-900 font-semibold" href="#">WhatsApp</a>
+              <span class="inline-flex items-center rounded-xl border border-neutral-700 px-3 py-2 text-sm text-neutral-300">Detalhes</span>
+            </div>
+          </div>
+        </button>
+      </article>
+
+      <!-- ======== CARD 2 ======== -->
+      <article class="car-card group rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+        <button data-modelo="Toyota Corolla XEi" data-ano="2021" data-km="28.500 km" class="car-open focus:outline-none text-left w-full">
+          <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1507133750040-4a8f57021524?q=80&w=1200&auto=format&fit=crop" alt="Corolla" />
+          <div class="p-4">
+            <h4 class="text-lg font-semibold">Toyota Corolla XEi</h4>
+            <p class="text-sm text-neutral-400">Ano 2021 • 28.500 km</p>
+            <p class="mt-2 text-neutral-300">Banco em couro, piloto automático, câmera de ré.</p>
+            <div class="mt-4 flex gap-2">
+              <a class="btn-whats inline-flex items-center rounded-xl bg-[var(--brand)] px-3 py-2 text-neutral-900 font-semibold" href="#">WhatsApp</a>
+              <span class="inline-flex items-center rounded-xl border border-neutral-700 px-3 py-2 text-sm text-neutral-300">Detalhes</span>
+            </div>
+          </div>
+        </button>
+      </article>
+
+      <!-- ======== CARD 3 ======== -->
+      <article class="car-card group rounded-2xl overflow-hidden bg-neutral-900 border border-neutral-800">
+        <button data-modelo="Chevrolet Onix LTZ" data-ano="2022" data-km="18.200 km" class="car-open focus:outline-none text-left w-full">
+          <img class="h-48 w-full object-cover" src="https://images.unsplash.com/photo-1542362567-b07e54358753?q=80&w=1200&auto=format&fit=crop" alt="Onix" />
+          <div class="p-4">
+            <h4 class="text-lg font-semibold">Chevrolet Onix LTZ</h4>
+            <p class="text-sm text-neutral-400">Ano 2022 • 18.200 km</p>
+            <p class="mt-2 text-neutral-300">MyLink, sensor de ré, 6 airbags.</p>
+            <div class="mt-4 flex gap-2">
+              <a class="btn-whats inline-flex items-center rounded-xl bg-[var(--brand)] px-3 py-2 text-neutral-900 font-semibold" href="#">WhatsApp</a>
+              <span class="inline-flex items-center rounded-xl border border-neutral-700 px-3 py-2 text-sm text-neutral-300">Detalhes</span>
+            </div>
+          </div>
+        </button>
+      </article>
+
+      <!-- Duplique cards acima para novos modelos -->
+    </div>
+  </section>
+
+  <!-- Simulação de financiamento (Lead) -->
+  <section id="simulacao" class="border-t border-neutral-800 bg-neutral-900/40">
+    <div class="mx-auto max-w-7xl px-4 py-12">
+      <h3 class="text-2xl md:text-3xl font-semibold">Simulação de financiamento</h3>
+      <p class="mt-2 text-neutral-300 max-w-2xl">Preencha os dados e retornaremos pelo WhatsApp. Campos essenciais para análise: CPF, data de nascimento e se possui CNH.</p>
+
+      <form id="leadForm" class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <input required name="nome" placeholder="Seu nome" class="rounded-xl bg-neutral-800 border border-neutral-700 px-4 py-3" />
+        <input required name="whats" placeholder="Seu WhatsApp (com DDD)" class="rounded-xl bg-neutral-800 border border-neutral-700 px-4 py-3" />
+        <input required name="cpf" placeholder="CPF" class="rounded-xl bg-neutral-800 border border-neutral-700 px-4 py-3" />
+        <input required name="nascimento" type="date" placeholder="Data de nascimento" class="rounded-xl bg-neutral-800 border border-neutral-700 px-4 py-3" />
+        <select required name="cnh" class="rounded-xl bg-neutral-800 border border-neutral-700 px-4 py-3">
+          <option value="" disabled selected>Possui CNH?</option>
+          <option>Sim</option>
+          <option>Não</option>
+        </select>
+        <input name="entrada" placeholder="Valor de entrada (opcional)" class="rounded-xl bg-neutral-800 border border-neutral-700 px-4 py-3" />
+        <textarea name="observacoes" placeholder="Observações (modelo de interesse, ex: HB20 2024)" class="md:col-span-2 rounded-xl bg-neutral-800 border border-neutral-700 px-4 py-3"></textarea>
+        <button class="md:col-span-2 rounded-2xl bg-[var(--brand)] px-6 py-3 text-neutral-900 font-semibold">Enviar e falar no WhatsApp</button>
+      </form>
+
+      <p class="mt-3 text-sm text-neutral-400">Ao enviar, você concorda com o contato via WhatsApp para simulação.</p>
+    </div>
+  </section>
+
+  <!-- Sobre -->
+  <section id="sobre" class="mx-auto max-w-7xl px-4 py-12">
+    <div class="grid md:grid-cols-2 gap-8 items-center">
+      <div>
+        <h3 class="text-2xl md:text-3xl font-semibold">Atendimento humano, negociação transparente</h3>
+        <p class="mt-3 text-neutral-300">Trabalhamos com veículos selecionados, laudos e histórico. Agende seu test drive e conheça as condições de financiamento com resposta rápida.</p>
+        <ul class="mt-4 space-y-2 text-neutral-300 list-disc list-inside">
+          <li>Agendamento de test drive</li>
+          <li>Simulação de financiamento</li>
+          <li>Aceitamos seu usado na troca</li>
+        </ul>
+      </div>
+      <img class="rounded-2xl border border-neutral-800" src="https://images.unsplash.com/photo-1525609004556-c46c7d6cf023?q=80&w=1200&auto=format&fit=crop" alt="Equipe" />
+    </div>
+  </section>
+
+  <!-- Contato / CTA -->
+  <section id="contato" class="border-t border-neutral-800 bg-neutral-900/40">
+    <div class="mx-auto max-w-7xl px-4 py-12 text-center">
+      <h3 class="text-2xl md:text-3xl font-semibold">Fale agora no WhatsApp</h3>
+      <p class="mt-2 text-neutral-300">Tire dúvidas, agende sua visita e receba proposta personalizada.</p>
+      <div class="mt-6">
+        <a id="whatsBottom" href="#" class="inline-flex items-center rounded-2xl bg-[var(--brand)] px-8 py-3 text-neutral-900 font-semibold">Chamar no WhatsApp</a>
+      </div>
+      <p class="mt-4 text-sm text-neutral-500">Instagram: @veiculosraphaelwitalo</p>
+    </div>
+  </section>
+
+  <!-- Modal Detalhes do Carro -->
+  <dialog id="carModal" class="backdrop:bg-black/70 rounded-2xl p-0 w-11/12 md:w-3/4 lg:w-1/2">
+    <div class="bg-neutral-950 border border-neutral-800 rounded-2xl overflow-hidden">
+      <div class="flex items-center justify-between px-4 py-3 border-b border-neutral-800">
+        <h4 id="carTitle" class="font-semibold"></h4>
+        <button id="carClose" class="rounded-xl border border-neutral-700 px-2 py-1 text-sm">Fechar</button>
+      </div>
+      <div class="p-4 space-y-3">
+        <p id="carInfo" class="text-neutral-300"></p>
+        <a id="carWhats" href="#" class="inline-flex items-center rounded-xl bg-[var(--brand)] px-4 py-2 text-neutral-900 font-semibold">Chamar no WhatsApp</a>
+      </div>
+    </div>
+  </dialog>
+
+  <footer class="border-t border-neutral-800">
+    <div class="mx-auto max-w-7xl px-4 py-6 text-sm text-neutral-500 flex flex-wrap items-center justify-between gap-3">
+      <span>© <span id="year"></span> Veículos Raphael Witalo</span>
+      <span>Feito com ♥ para conversão</span>
+    </div>
+  </footer>
+
+  <!-- =================== JS =================== -->
+  <script>
+    // 1) WhatsApp — troque pelo número internacional completo sem +
+    const WHATSAPP_NUMBER = 'WHATSAPP_INTERNACIONAL'; // Ex: 5595999999999
+
+    function waLink(texto) {
+      const t = encodeURIComponent(texto || 'Olá! Vim pelo catálogo e quero mais informações.');
+      return `https://wa.me/${WHATSAPP_NUMBER}?text=${t}`;
+    }
+
+    // Define links iniciais dos botões principais
+    function setWhatsLinks() {
+      const ids = ['whatsTop', 'whatsHero', 'whatsBottom'];
+      ids.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) el.href = waLink();
+      });
+      // Botões de cards
+      document.querySelectorAll('.btn-whats').forEach((btn) => {
+        btn.setAttribute('href', waLink('Olá! Tenho interesse nesse modelo.'));
+      });
+    }
+
+    // 2) Rastreamento de eventos
+    function trackContact() { try { fbq('track', 'Contact'); } catch(e) {} }
+    function trackLead() { try { fbq('track', 'Lead'); } catch(e) {} }
+    function trackViewContent(content) {
+      try {
+        fbq('track', 'ViewContent', {
+          content_name: content?.name,
+          content_category: 'Veículo',
+          content_ids: [content?.id || content?.name],
+          content_type: 'product'
+        });
+      } catch(e) {}
+    }
+
+    // Dispara Contact em todos os cliques de WhatsApp
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest('a');
+      if (!a) return;
+      if (a.id?.startsWith('whats') || a.classList.contains('btn-whats')) {
+        trackContact();
+      }
+    });
+
+    // 3) Modal de detalhes + ViewContent
+    const modal = document.getElementById('carModal');
+    const titleEl = document.getElementById('carTitle');
+    const infoEl = document.getElementById('carInfo');
+    const carWhats = document.getElementById('carWhats');
+    const closeBtn = document.getElementById('carClose');
+
+    document.querySelectorAll('.car-open').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const modelo = btn.dataset.modelo;
+        const ano = btn.dataset.ano;
+        const km = btn.dataset.km;
+        titleEl.textContent = modelo;
+        infoEl.textContent = `Ano ${ano} • ${km}`;
+        carWhats.href = waLink(`Olá! Tenho interesse no ${modelo} (${ano}).`);
+        if (typeof modal.showModal === 'function') {
+          modal.showModal();
+        } else {
+          modal.setAttribute('open', 'open');
+        }
+        trackViewContent({ name: modelo, id: modelo });
+      });
+    });
+
+    closeBtn?.addEventListener('click', () => {
+      modal.close?.();
+      modal.removeAttribute('open');
+    });
+
+    // 4) Formulário — abre WhatsApp com os dados e dispara Lead
+    const leadForm = document.getElementById('leadForm');
+    leadForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data = new FormData(leadForm);
+      const msg = `Olá! Quero simular financiamento.%0A` +
+        `Nome: ${encodeURIComponent(data.get('nome'))}%0A` +
+        `WhatsApp: ${encodeURIComponent(data.get('whats'))}%0A` +
+        `CPF: ${encodeURIComponent(data.get('cpf'))}%0A` +
+        `Nascimento: ${encodeURIComponent(data.get('nascimento'))}%0A` +
+        `CNH: ${encodeURIComponent(data.get('cnh'))}%0A` +
+        `Entrada: ${encodeURIComponent(data.get('entrada')||'-')}%0A` +
+        `Obs: ${encodeURIComponent(data.get('observacoes')||'-')}`;
+
+      trackLead();
+      window.location.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    });
+
+    // Utilidades
+    document.getElementById('year').textContent = new Date().getFullYear();
+    setWhatsLinks();
+  </script>
+</body>
+</html>
